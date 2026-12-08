@@ -1,0 +1,254 @@
+#include <stdio.h>
+
+#define UPS 3
+
+int main()
+{
+    const float PRELIM_RATE = 0.53;
+    const float MIDTERM_RATE = 0.64;
+    const float SEMIFINAL_RATE = 0.75;
+
+    char id[20], Fn[50], Ln[50], Mn[50], gender;
+    int course, year, Subs, units;
+    float bi_T, total_T;
+    float Rfee, Mfee, Lfee, totalfees;
+    float Prelim, Mid, semiF, Fassessment, amount_Ten;
+    int totalCents, pesos, thou, hund, last2;
+
+    printf("Cebu Technological University - Main Campus\n");
+    printf("Student's Accounting System\n\n");
+
+    printf("ID # : ");
+    scanf("%19s", id);
+
+    printf("Lastname : ");
+    scanf("%49s", Ln);
+
+    printf("Firstname : ");
+    scanf("%49s", Fn);
+
+    printf("Middlename : ");
+    scanf("%49s", Mn);
+
+    printf("Gender (M/F) : ");
+    scanf(" %c", &gender);
+
+    if (gender == 'm')
+        gender = 'M';
+    else if (gender == 'f')
+        gender = 'F';
+
+    if (gender != 'M' && gender != 'F')
+    {
+        printf("Invalid gender!\n");
+        return 1;
+    }
+
+    printf("1 - BSIT\n");
+    printf("2 - BSHM\n");
+    printf("3 - BSED\n");
+    printf("4 - COMPE\n");
+    printf("Select 1-4\n");
+    printf("Course : ");
+    scanf("%d", &course);
+
+    if (course == 1)
+    {
+        bi_T = 356.75;
+        Rfee = 545.00;
+        Mfee = 1000.45;
+        Lfee = 1900.75;
+    }
+    else if (course == 2)
+    {
+        bi_T = 357.75;
+        Rfee = 550.00;
+        Mfee = 1050.35;
+        Lfee = 1920.20;
+    }
+    else if (course == 3)
+    {
+        bi_T = 345.94;
+        Rfee = 555.00;
+        Mfee = 1100.25;
+        Lfee = 1939.65;
+    }
+    else if (course == 4)
+    {
+        bi_T = 312.62;
+        Rfee = 560.00;
+        Mfee = 1150.15;
+        Lfee = 1959.10;
+    }
+    else
+    {
+        printf("Invalid course!\n");
+        return 1;
+    }
+
+    printf("Year : ");
+    scanf("%d", &year);
+
+    if (year < 1 || year > 4)
+    {
+        printf("Sorry. Year Level %d is invalid. Please check your data.\n", year);
+        return 0;
+    }
+
+    printf("Number of subjects enrolled : ");
+    scanf("%d", &Subs);
+
+    if (Subs <= 0)
+    {
+        printf("Number of subs must be positive\n");
+        return 1;
+    }
+
+    units = Subs * UPS;
+    total_T = units * bi_T;
+    totalfees = total_T + Rfee + Mfee + Lfee;
+
+    printf("Amount Tendered : ");
+    scanf("%f", &amount_Ten);
+
+    if (amount_Ten < totalfees)
+    {
+        printf("Amount tendered must not be less than total fees!\n");
+        return 1;
+    }
+
+    Prelim = totalfees * PRELIM_RATE;
+    Mid = totalfees * MIDTERM_RATE;
+    semiF = totalfees * SEMIFINAL_RATE;
+    Fassessment = totalfees;
+
+    printf("\nAssessment Summary\n");
+    printf("Prelim Assessment : %.2f\n", Prelim);
+    printf("Midterm Assessment : %.2f\n", Mid);
+    printf("SemiFinal Assessment : %.2f\n", semiF);
+    printf("Final Assessment : %.2f\n", Fassessment);
+
+    printf("\nCebu Technological University - Main Campus\n");
+    printf("OFFICIAL RECEIPT\n");
+    printf("ID # : %s\n", id);
+    printf("Name : %s, %s\n", Ln, Fn);
+
+    if (gender == 'M')
+        printf("Gender : Male\n");
+    else
+        printf("Gender : Female\n");
+
+    printf("Course : ");
+    if (course == 1)
+        printf("BSIT");
+    else if (course == 2)
+        printf("BSHM");
+    else if (course == 3)
+        printf("BSED");
+    else if (course == 4)
+        printf("COMPE");
+    printf(" - %d\n", year);
+
+    printf("Total Units: %d\n", units);
+
+    /* total assessment with comma, like 1,230.40 */
+    if (totalfees >= 1000)
+        printf("Total Assessment : %d,%06.2f\n", (int)(totalfees / 1000), totalfees - (int)(totalfees / 1000) * 1000);
+    else
+        printf("Total Assessment : %.2f\n", totalfees);
+
+    /* AMOUNT IN WORDS (works up to 99,999 pesos) */
+    totalCents = (int)(totalfees * 100 + 0.5);
+    pesos = totalCents / 100;
+
+    thou = pesos / 1000;       /* the number before "Thousand" */
+    hund = pesos % 1000 / 100; /* the hundreds digit */
+    last2 = pesos % 100;       /* the last two digits */
+
+    printf("Amount in words\n");
+
+    /* THOUSANDS: tens word, then ones word */
+    if (thou >= 90) printf("Ninety_");
+    else if (thou >= 80) printf("Eighty_");
+    else if (thou >= 70) printf("Seventy_");
+    else if (thou >= 60) printf("Sixty_");
+    else if (thou >= 50) printf("Fifty_");
+    else if (thou >= 40) printf("Forty_");
+    else if (thou >= 30) printf("Thirty_");
+    else if (thou >= 20) printf("Twenty_");
+
+    if (thou >= 20)
+        thou = thou % 10;
+
+    if (thou == 1) printf("One_");
+    else if (thou == 2) printf("Two_");
+    else if (thou == 3) printf("Three_");
+    else if (thou == 4) printf("Four_");
+    else if (thou == 5) printf("Five_");
+    else if (thou == 6) printf("Six_");
+    else if (thou == 7) printf("Seven_");
+    else if (thou == 8) printf("Eight_");
+    else if (thou == 9) printf("Nine_");
+    else if (thou == 10) printf("Ten_");
+    else if (thou == 11) printf("Eleven_");
+    else if (thou == 12) printf("Twelve_");
+    else if (thou == 13) printf("Thirteen_");
+    else if (thou == 14) printf("Fourteen_");
+    else if (thou == 15) printf("Fifteen_");
+    else if (thou == 16) printf("Sixteen_");
+    else if (thou == 17) printf("Seventeen_");
+    else if (thou == 18) printf("Eighteen_");
+    else if (thou == 19) printf("Nineteen_");
+
+    if (pesos >= 1000)
+        printf("Thousand_");
+
+    /* HUNDREDS */
+    if (hund == 1) printf("One_Hundred_");
+    else if (hund == 2) printf("Two_Hundred_");
+    else if (hund == 3) printf("Three_Hundred_");
+    else if (hund == 4) printf("Four_Hundred_");
+    else if (hund == 5) printf("Five_Hundred_");
+    else if (hund == 6) printf("Six_Hundred_");
+    else if (hund == 7) printf("Seven_Hundred_");
+    else if (hund == 8) printf("Eight_Hundred_");
+    else if (hund == 9) printf("Nine_Hundred_");
+
+    /* LAST TWO DIGITS: tens word, then ones word */
+    if (last2 >= 90) printf("Ninety_");
+    else if (last2 >= 80) printf("Eighty_");
+    else if (last2 >= 70) printf("Seventy_");
+    else if (last2 >= 60) printf("Sixty_");
+    else if (last2 >= 50) printf("Fifty_");
+    else if (last2 >= 40) printf("Forty_");
+    else if (last2 >= 30) printf("Thirty_");
+    else if (last2 >= 20) printf("Twenty_");
+
+    if (last2 >= 20)
+        last2 = last2 % 10;
+
+    if (last2 == 1) printf("One_");
+    else if (last2 == 2) printf("Two_");
+    else if (last2 == 3) printf("Three_");
+    else if (last2 == 4) printf("Four_");
+    else if (last2 == 5) printf("Five_");
+    else if (last2 == 6) printf("Six_");
+    else if (last2 == 7) printf("Seven_");
+    else if (last2 == 8) printf("Eight_");
+    else if (last2 == 9) printf("Nine_");
+    else if (last2 == 10) printf("Ten_");
+    else if (last2 == 11) printf("Eleven_");
+    else if (last2 == 12) printf("Twelve_");
+    else if (last2 == 13) printf("Thirteen_");
+    else if (last2 == 14) printf("Fourteen_");
+    else if (last2 == 15) printf("Fifteen_");
+    else if (last2 == 16) printf("Sixteen_");
+    else if (last2 == 17) printf("Seventeen_");
+    else if (last2 == 18) printf("Eighteen_");
+    else if (last2 == 19) printf("Nineteen_");
+
+    printf("and_%02d/100\n", totalCents % 100);
+
+    return 0;
+}
+
